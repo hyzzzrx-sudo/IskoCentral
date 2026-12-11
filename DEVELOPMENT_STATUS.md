@@ -65,17 +65,20 @@ Grade Recording and Viewing remains unavailable. No grade API, grade database en
 
 ## 8. Actual implementation and verification
 
-Actual implementation status must be updated only after database setup and executable tests. As of the first implementation pass:
+Actual verification evidence is recorded separately from the approved reporting baseline. Based on checks run in the development workspace and the Windows/XAMPP command output reported on December 11, 2026:
 
 - Application source: implemented
 - Frontend production build: successfully verified
 - Backend health endpoint: successfully verified
 - Prisma client generation: successfully verified
-- Database migration: blocked - no MySQL server is running or reachable at `localhost:3306`
+- Windows/XAMPP MySQL migration: successfully applied the initial migration; Prisma reported the database schema was in sync
+- Database seed: completed successfully
+- Development servers: API and Vite both started successfully
 - Automated functional tests: not yet executed
-- Browser testing: the welcome page and development server were reached; authenticated database workflows are blocked until MySQL is configured
+- Browser workflow testing: not yet reported; registration, login, role restrictions, course/material workflows, and assignment submission still need hands-on verification
+- Dependency audit: installation reported 10 backend advisories (9 high, 1 moderate) and 6 frontend advisories (5 high, 1 moderate); not yet remediated
 
-No testing success is claimed in this baseline document.
+The successful setup and startup checks do not constitute end-to-end functional test coverage.
 
 ## 9. Known limitations
 
@@ -85,10 +88,11 @@ No testing success is claimed in this baseline document.
 - Material uploads are stored on the backend filesystem.
 - Submission download and faculty submission review are intentionally out of scope.
 - Late and repeated submission workflows are intentionally basic or unfinished.
+- Dependencies have unresolved npm audit findings; avoid applying major upgrades without compatibility checks.
 
 ## 10. Recommended next development activities
 
-1. Configure MySQL and run migrations.
-2. Execute focused account, course, material, and assignment tests.
-3. Record verified evidence separately from the approved reporting baseline.
+1. Perform browser smoke tests for registration/login, role access, profile changes, courses/materials, and assignment posting/submission.
+2. Resolve dependency audit findings through compatible updates and verify the build and database workflows; do not use `npm audit fix --force` blindly.
+3. Record additional verified evidence separately from the approved reporting baseline.
 4. Only after explicit approval, implement the remaining 20% of the assignment module.
