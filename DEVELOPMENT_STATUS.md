@@ -48,7 +48,7 @@ Faculty assignment creation and editing, course association, assignment viewing,
 
 ### Demonstration content and UI
 
-The dashboard provides role-specific guidance, database-backed summary counts, and a clearly labeled snapshot of the fixed reporting baseline. The interface uses a PUP-inspired maroon, gold, and neutral palette without university artwork. The idempotent seed adds four demo courses, nine downloadable text handouts, eight assignments, and one sample student submission.
+The dashboard provides role-specific guidance, database-backed summary counts, and a clearly labeled snapshot of the fixed reporting baseline. The interface uses a PUP-inspired maroon, gold, and neutral palette without university artwork. The idempotent seed adds the seven subjects from the provided course list, 14 downloadable PDF/TXT/CSV resources, nine assignments, and two sample submissions (PDF and TXT).
 ## 6. Partially completed module
 
 Assignment Posting and Submission remains at the approved 80% reporting baseline. The implemented workflows are available for demonstration.
@@ -80,7 +80,7 @@ Actual verification evidence is recorded separately from the approved reporting 
 - Automated functional tests: not yet executed
 - Browser workflow testing: not yet reported; registration, login, role restrictions, course/material workflows, and assignment submission still need hands-on verification
 - Dependency audit: installation reported 10 backend advisories (9 high, 1 moderate) and 6 frontend advisories (5 high, 1 moderate); not yet remediated
-- Expanded demo seed: source implemented; needs to be rerun on the Windows database after pulling the update
+- Revised demo seed: source implemented; replaces the four earlier known demo courses and their attached records/files, preserves other course codes, and needs to be rerun on the Windows database after pulling the update
 
 The successful setup and startup checks do not constitute end-to-end functional test coverage.
 

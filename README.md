@@ -46,6 +46,6 @@ Demo accounts after seeding:
 - Student: `student@iskocentral.local` / `Student123!`
 
 These are local demonstration credentials. Change or remove them before any non-local deployment.
-The seed creates four sample courses, nine downloadable text handouts, eight assignments, and one example student submission. Rerun `npm run db:seed` after pulling updates to populate the sample content in an existing local database.
+The seed creates the seven subjects shown in the provided course list, with 14 downloadable PDF/TXT/CSV resources, nine assignment postings, and two example submissions (PDF and TXT). Rerun `npm run db:seed` after pulling updates to populate the sample content in an existing local database. The seed replaces its four known earlier demo courses and their attached records/files; it leaves courses with other codes untouched.
 
 Stop the processes with `Ctrl+C`.
