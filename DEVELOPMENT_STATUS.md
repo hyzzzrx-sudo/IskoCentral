@@ -1,0 +1,94 @@
+# IskoCentral Development Status
+
+## 1. Project overview
+
+IskoCentral is a web-based learning management system prototype for a BSIT 3-1 Project Management course. The application demonstrates the approved December 8, 2026 development baseline.
+
+## 2. Reporting cutoff date
+
+December 8, 2026.
+
+## 3. Technology stack
+
+- React and Vite
+- JavaScript
+- Tailwind CSS
+- Node.js and Express.js
+- MySQL
+- Prisma ORM
+
+## 4. Approved reporting baseline
+
+| Area | Reported status |
+|---|---|
+| Requirements and Validation | 100% completed |
+| Solution Design | 100% completed |
+| Account Management | 100% completed |
+| Course Material Management | 100% completed |
+| Assignment Posting and Submission | 80% completed |
+| Grade Recording and Viewing | 0% - not started |
+
+These percentages are project-management reporting estimates rather than automatically calculated software metrics.
+
+## 5. Implemented functionality
+
+### Account Management
+
+Registration, login, logout, password hashing, cookie-based sessions, profile editing, password change, role authorization, and persistent Prisma/MySQL records.
+
+Faculty self-registration requires a private registration code configured by the developer; public registration cannot grant faculty role without it.
+
+### Course Material Management
+
+Faculty course creation and editing, faculty material upload and deletion, local file storage, material metadata, course access relationships, and student material viewing/download.
+
+### Assignment Posting and Submission
+
+Faculty assignment creation and editing, course association, assignment viewing, student assignment viewing, file submission, submission timestamps, and basic submitted-status retrieval.
+
+## 6. Partially completed module
+
+Assignment Posting and Submission remains at the approved 80% reporting baseline. The implemented workflows are available for demonstration.
+
+Not implemented by design:
+
+- Faculty-side submission review interface
+- Faculty-side submission download workflow
+- Advanced late-submission and repeated-submission handling
+- Complete assignment workflow integration testing
+
+Repeated submissions are prevented by the current database relationship, but no advanced late/repeat workflow is provided.
+
+## 7. Unimplemented modules
+
+Grade Recording and Viewing remains unavailable. No grade API, grade database entity, grade computation, or grade interface is implemented. The Grade Management route explicitly displays "Not Yet Available".
+
+## 8. Actual implementation and verification
+
+Actual implementation status must be updated only after database setup and executable tests. As of the first implementation pass:
+
+- Application source: implemented
+- Frontend production build: successfully verified
+- Backend health endpoint: successfully verified
+- Prisma client generation: successfully verified
+- Database migration: blocked - no MySQL server is running or reachable at `localhost:3306`
+- Automated functional tests: not yet executed
+- Browser testing: the welcome page and development server were reached; authenticated database workflows are blocked until MySQL is configured
+
+No testing success is claimed in this baseline document.
+
+## 9. Known limitations
+
+- A local MySQL server and valid `DATABASE_URL` are required.
+- A MySQL database named `iskocentral` must be created before applying migrations.
+- The frontend and backend require separate local processes.
+- Material uploads are stored on the backend filesystem.
+- Submission download and faculty submission review are intentionally out of scope.
+- Late and repeated submission workflows are intentionally basic or unfinished.
+
+## 10. Recommended next development activities
+
+1. Configure MySQL and run migrations.
+2. Execute focused account, course, material, and assignment tests.
+3. Record verified evidence separately from the approved reporting baseline.
+4. Only after explicit approval, implement the remaining 20% of the assignment module.

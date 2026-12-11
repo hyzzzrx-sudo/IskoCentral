@@ -1,0 +1,48 @@
+# IskoCentral
+
+Web-based LMS prototype for the BSIT 3-1 Project Management course.
+
+## Reporting scope
+
+- Account Management: 100% reporting baseline
+- Course Material Management: 100% reporting baseline
+- Assignment Posting and Submission: 80% reporting baseline
+- Grade Recording and Viewing: 0%, not implemented
+
+The 80% and 0% figures are approved academic reporting estimates, not calculated implementation metrics.
+
+## Setup on Windows PowerShell
+
+Prerequisites:
+- Node.js and npm
+- A running local MySQL server
+
+With XAMPP, start **MySQL** (Apache is optional and FileZilla is not needed). Open phpMyAdmin and create an empty database named `iskocentral` using `utf8mb4` collation.
+
+From the project root in Windows PowerShell:
+
+```powershell
+npm install
+npm --prefix backend install
+npm --prefix frontend install
+Copy-Item backend\.env.example backend\.env
+```
+
+Edit `backend\.env` with your MySQL credentials if they differ from the usual XAMPP default (`root` with no password). Replace `JWT_SECRET` with a long random secret, and set a private `FACULTY_REGISTRATION_CODE` if faculty self-registration is needed. Never commit `backend\.env`.
+
+```powershell
+npm run db:generate
+npm run db:migrate
+npm run db:seed
+npm run dev
+```
+
+Open `http://localhost:5173`.
+
+Demo accounts after seeding:
+- Faculty: `faculty@iskocentral.local` / `Faculty123!`
+- Student: `student@iskocentral.local` / `Student123!`
+
+These are local demonstration credentials. Change or remove them before any non-local deployment.
+
+Stop the processes with `Ctrl+C`.

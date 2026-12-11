@@ -1,0 +1,98 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  STUDENT
+  FACULTY
+}
+
+enum SubmissionStatus {
+  SUBMITTED
+}
+
+model User {
+  id           Int          @id @default(autoincrement())
+  name         String
+  email        String       @unique
+  passwordHash String
+  role         Role
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+  courses      Course[]     @relation("CourseFaculty")
+  enrollments  Enrollment[]
+  materials    Material[]   @relation("MaterialUploader")
+  assignments  Assignment[] @relation("AssignmentFaculty")
+  submissions  Submission[]
+}
+
+model Course {
+  id          Int          @id @default(autoincrement())
+  courseCode  String       @unique
+  courseName  String
+  description String       @db.Text
+  facultyId   Int
+  faculty     User         @relation("CourseFaculty", fields: [facultyId], references: [id], onDelete: Cascade)
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+  enrollments Enrollment[]
+  materials   Material[]
+  assignments Assignment[]
+}
+
+model Enrollment {
+  id         Int      @id @default(autoincrement())
+  courseId   Int
+  studentId  Int
+  enrolledAt DateTime @default(now())
+  course     Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  student    User     @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@unique([courseId, studentId])
+}
+
+model Material {
+  id          Int      @id @default(autoincrement())
+  courseId    Int
+  uploadedBy  Int
+  title       String
+  description String   @db.Text
+  filePath    String
+  fileName    String
+  uploadedAt  DateTime @default(now())
+  course      Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  uploader    User     @relation("MaterialUploader", fields: [uploadedBy], references: [id], onDelete: Cascade)
+}
+
+model Assignment {
+  id          Int          @id @default(autoincrement())
+  courseId    Int
+  facultyId   Int
+  title       String
+  description String       @db.Text
+  dueDate     DateTime
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+  course      Course       @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  faculty     User         @relation("AssignmentFaculty", fields: [facultyId], references: [id], onDelete: Cascade)
+  submissions Submission[]
+}
+
+model Submission {
+  id           Int              @id @default(autoincrement())
+  assignmentId Int
+  studentId    Int
+  filePath     String
+  fileName     String
+  submittedAt  DateTime         @default(now())
+  status       SubmissionStatus @default(SUBMITTED)
+  assignment   Assignment       @relation(fields: [assignmentId], references: [id], onDelete: Cascade)
+  student      User             @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@unique([assignmentId, studentId])
+}
