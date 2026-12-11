@@ -2,6 +2,7 @@ import "dotenv/config";
 import express from "express";
 import cors from "cors";
 import cookieParser from "cookie-parser";
+import multer from "multer";
 import { authRouter } from "./routes/auth.js";
 import { coursesRouter } from "./routes/courses.js";
 import { assignmentsRouter } from "./routes/assignments.js";
@@ -27,7 +28,10 @@ app.use("/api/courses", coursesRouter);
 app.use("/api/assignments", assignmentsRouter);
 
 app.use((error, _req, res, _next) => {
-  if (error instanceof Error && error.message.includes("file")) {
+  if (error instanceof multer.MulterError) {
+    return res.status(400).json({ message: error.message });
+  }
+  if (error instanceof Error && error.message === "This file type is not allowed") {
     return res.status(400).json({ message: error.message });
   }
   console.error(error);

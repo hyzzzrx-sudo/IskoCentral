@@ -40,12 +40,15 @@ Faculty self-registration requires a private registration code configured by the
 
 ### Course Material Management
 
-Faculty course creation and editing, faculty material upload and deletion, local file storage, material metadata, course access relationships, and student material viewing/download.
+Faculty course creation and editing, faculty material upload and deletion, local file storage, material metadata, course access relationships, student material viewing/download, and a searchable course list with course resources and assignments.
 
 ### Assignment Posting and Submission
 
-Faculty assignment creation and editing, course association, assignment viewing, student assignment viewing, file submission, submission timestamps, and basic submitted-status retrieval.
+Faculty assignment creation and editing, course association, assignment viewing, student assignment viewing, file submission, submission timestamps, basic submitted-status retrieval, and student filters for pending and submitted work.
 
+### Demonstration content and UI
+
+The dashboard provides role-specific guidance, database-backed summary counts, and a clearly labeled snapshot of the fixed reporting baseline. The interface uses a PUP-inspired maroon, gold, and neutral palette without university artwork. The idempotent seed adds four demo courses, nine downloadable text handouts, eight assignments, and one sample student submission.
 ## 6. Partially completed module
 
 Assignment Posting and Submission remains at the approved 80% reporting baseline. The implemented workflows are available for demonstration.
@@ -77,6 +80,7 @@ Actual verification evidence is recorded separately from the approved reporting 
 - Automated functional tests: not yet executed
 - Browser workflow testing: not yet reported; registration, login, role restrictions, course/material workflows, and assignment submission still need hands-on verification
 - Dependency audit: installation reported 10 backend advisories (9 high, 1 moderate) and 6 frontend advisories (5 high, 1 moderate); not yet remediated
+- Expanded demo seed: source implemented; needs to be rerun on the Windows database after pulling the update
 
 The successful setup and startup checks do not constitute end-to-end functional test coverage.
 
@@ -92,7 +96,7 @@ The successful setup and startup checks do not constitute end-to-end functional 
 
 ## 10. Recommended next development activities
 
-1. Perform browser smoke tests for registration/login, role access, profile changes, courses/materials, and assignment posting/submission.
+1. Pull the UI/demo-content update, rerun `npm run db:seed`, and perform browser smoke tests for registration/login, role access, profile changes, courses/materials, and assignment posting/submission.
 2. Resolve dependency audit findings through compatible updates and verify the build and database workflows; do not use `npm audit fix --force` blindly.
 3. Record additional verified evidence separately from the approved reporting baseline.
 4. Only after explicit approval, implement the remaining 20% of the assignment module.

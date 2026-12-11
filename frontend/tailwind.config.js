@@ -3,7 +3,18 @@ export default {
   theme: {
     extend: {
       fontFamily: { sans: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"] },
-      colors: { ink: "#172033", brand: "#2563eb" }
+      colors: {
+        ink: "#261A1C",
+        brand: {
+          DEFAULT: "#7A0019",
+          dark: "#580012",
+          light: "#F8E9ED"
+        },
+        gold: {
+          DEFAULT: "#F2C14E",
+          pale: "#FFF7DF"
+        }
+      }
     }
   },
   plugins: []

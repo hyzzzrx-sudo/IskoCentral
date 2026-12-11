@@ -7,7 +7,7 @@ import { requireAuth, requireRole } from "../auth.js";
 import { createUploader } from "../uploads.js";
 
 export const coursesRouter = express.Router();
-const materialUpload = createUploader(/^application\/(pdf|msword|vnd\.openxmlformats-officedocument\.wordprocessingml\.document|vnd\.ms-excel|vnd\.openxmlformats-officedocument\.spreadsheetml\.sheet|vnd\.ms-powerpoint|vnd\.openxmlformats-officedocument\.presentationml\.presentation)$/i, 10);
+const materialUpload = createUploader(/^(text\/plain|application\/(pdf|msword|vnd\.openxmlformats-officedocument\.wordprocessingml\.document|vnd\.ms-excel|vnd\.openxmlformats-officedocument\.spreadsheetml\.sheet|vnd\.ms-powerpoint|vnd\.openxmlformats-officedocument\.presentationml\.presentation))$/i, 10);
 
 coursesRouter.use(requireAuth);
 

@@ -2,6 +2,8 @@
 
 Web-based LMS prototype for the BSIT 3-1 Project Management course.
 
+The interface uses a PUP-inspired maroon, gold, and warm-neutral palette; it does not use official university artwork.
+
 ## Reporting scope
 
 - Account Management: 100% reporting baseline
@@ -44,5 +46,6 @@ Demo accounts after seeding:
 - Student: `student@iskocentral.local` / `Student123!`
 
 These are local demonstration credentials. Change or remove them before any non-local deployment.
+The seed creates four sample courses, nine downloadable text handouts, eight assignments, and one example student submission. Rerun `npm run db:seed` after pulling updates to populate the sample content in an existing local database.
 
 Stop the processes with `Ctrl+C`.
